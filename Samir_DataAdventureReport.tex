@@ -1,0 +1,205 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{float}
+
+\geometry{a4paper, margin=1in}
+
+\title{Statistical Analysis of Salary Distributions in Tech}
+\author{Samir Ahmed} 
+\date{December 16, 2025}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+\lstset{style=mystyle}
+
+\begin{document}
+
+\maketitle
+\newpage
+\section{Introduction \& Research Question}
+The tech sector is known for high compensation, but does the specific role significantly impact starting salary? This report investigates the salary distributions of two prominent roles: \textbf{Software Engineers} and \textbf{Data Scientists}.
+
+\textbf{Research Question:} Is there a statistically significant difference in the mean minimum starting salary between Software Engineers and Data Scientists?
+
+\textbf{Hypotheses:}
+\begin{itemize}
+    \item \textbf{Null Hypothesis ($H_0$):} $\mu_{SE} = \mu_{DS}$ (The mean minimum salaries are equal).
+    \item \textbf{Alternative Hypothesis ($H_1$):} $\mu_{SE} \neq \mu_{DS}$ (The mean minimum salaries are not equal).
+\end{itemize}
+
+\section{Methods}
+\subsection{Data Source}
+The analysis uses the "Job Market Insight" dataset from Kaggle.
+\begin{itemize}
+    \item \textbf{Dataset Location:} \texttt{/stats/job\_market.csv}
+    \item \textbf {Dataset Link:} \texttt{https://www.kaggle.com/datasets/shaistashahid/job-market-insight}
+    \item \textbf {Github Link:} \texttt{https://github.com/samir-shah-ahmed/stats}
+\end{itemize}
+
+\subsection{Data Cleaning \& Processing}
+\begin{enumerate}
+    \item \textbf{Filtering:} The dataset was filtered to include job titles containing "Software Engineer" and "Data Scientist" (case-insensitive).
+    \begin{itemize}
+        \item \textit{Note:} The original proposal intended to compare "Data Engineers", but due to insufficient data for that specific title (0 records found), the analysis pivoted to "Data Scientists" (13 records found) as the most comparable data-focused engineering role.
+    \end{itemize}
+    \item \textbf{Salary Parsing:} The \texttt{salary\_min} and \texttt{salary\_max} columns were used directly. Rows with missing salary data were excluded.
+    \item \textbf{Sample Size:}
+    \begin{itemize}
+        \item Software Engineers: $n_1 = 25$
+        \item Data Scientists: $n_2 = 13$
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Statistical Test}
+A \textbf{Two-Sample t-test} (Welch’s t-test) was performed to compare the means of the two independent groups, assuming unequal variances. The significance level ($\alpha$) was set at 0.05.
+
+\section{Results}
+
+\subsection{Descriptive Statistics}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Role} & \textbf{Sample Size ($n$)} & \textbf{Mean Salary ($\bar{x}$)} & \textbf{Standard Deviation ($s$)} \\
+        \midrule
+        \textbf{Software Engineer} & 25 & \$101,200.88 & \$20,593.41 \\
+        \textbf{Data Scientist} & 13 & \$105,362.15 & \$20,541.16 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Descriptive Statistics of Salaries}
+\end{table}
+
+\subsection{Hypothesis Testing}
+\begin{itemize}
+    \item \textbf{T-statistic:} -0.5919
+    \item \textbf{P-value:} 0.5593
+\end{itemize}
+
+\section{Visualization}
+
+\subsection{Salary Distribution (Histogram \& Gaussian Fit)}
+The histogram below shows the frequency distribution of minimum salaries for both roles. A Gaussian (Normal) curve is overlaid for the Software Engineer group to assess normality.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{salary_distribution.png}
+    \caption{Salary Distribution}
+\end{figure}
+
+\subsection{Salary Comparison (Boxplot)}
+The boxplot provides a visual summary of the central tendency and dispersion of the data.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{salary_boxplot.png}
+    \caption{Salary Boxplot}
+\end{figure}
+
+\section{Interpretation \& Conclusion}
+The Two-Sample t-test yielded a \textbf{p-value of 0.5593}, which is greater than the significance level of 0.05.
+
+\textbf{Conclusion:} We \textbf{fail to reject the null hypothesis}. There is not enough statistical evidence to conclude that there is a significant difference in the mean starting salaries between Software Engineers and Data Scientists in this dataset. The observed difference in means (approx. \$4,000) is likely due to random sampling variation.
+
+\section{Connection to Math 32 Concepts}
+This analysis directly applies several core concepts from Math 32:
+\begin{itemize}
+    \item \textbf{Random Variables \& PDFs:} We modeled salary as a continuous random variable. The histograms allow us to visualize the \textbf{Probability Density Function (PDF)} of the underlying population. The overlay of the Gaussian curve tests the assumption that salary data follows a \textbf{Normal Distribution} ($X \sim N(\mu, \sigma^2)$).
+    \item \textbf{Parameter Estimation:} We calculated \textbf{sample means} ($\bar{x}$) and \textbf{sample variances} ($s^2$) as unbiased estimators for the true population parameters ($\mu$ and $\sigma^2$).
+    \item \textbf{Hypothesis Testing:} The core of the analysis relied on \textbf{statistical inference} using the t-test. We formulated null and alternative hypotheses and used the \textbf{p-value} to make a decision based on the probability of observing such extreme results under the null hypothesis.
+\end{itemize}
+
+
+
+\newpage
+\appendix
+\section{Supplemental Code}
+The following Python code snippets demonstrate the key steps in the analysis, including data cleaning, statistical testing, and visualization. The full analysis is available in the Jupyter Notebook \texttt{analysis.ipynb}.
+
+\subsection{Data Cleaning}
+\begin{lstlisting}[language=Python, caption=Data Cleaning and Filtering]
+def categorize_title(title):
+    title_lower = str(title).lower()
+    if 'software engineer' in title_lower:
+        return 'Software Engineer'
+    elif 'data scientist' in title_lower:
+        return 'Data Scientist'
+    else:
+        return None
+
+# Standardize Job Titles
+df['Standardized_Title'] = df['job_title'].apply(categorize_title)
+
+# Filter for relevant titles
+df_filtered = df.dropna(subset=['Standardized_Title'])
+
+# Ensure salary columns are numeric
+df_filtered['salary_min'] = pd.to_numeric(df_filtered['salary_min'], errors='coerce')
+df_filtered = df_filtered.dropna(subset=['salary_min', 'salary_max'])
+\end{lstlisting}
+
+\subsection{Statistical Analysis}
+\begin{lstlisting}[language=Python, caption=T-Test Implementation]
+from scipy import stats
+
+se_salaries = df_filtered[df_filtered['Standardized_Title'] == 'Software Engineer']['salary_min']
+ds_salaries = df_filtered[df_filtered['Standardized_Title'] == 'Data Scientist']['salary_min']
+
+# Welch's t-test (equal_var=False)
+t_stat, p_val = stats.ttest_ind(se_salaries, ds_salaries, equal_var=False)
+
+print(f"T-statistic: {t_stat:.4f}")
+print(f"P-value: {p_val:.4e}")
+\end{lstlisting}
+
+\subsection{Visualization}
+\begin{lstlisting}[language=Python, caption=Plotting Salary Distributions]
+import matplotlib.pyplot as plt
+import numpy as np
+
+plt.figure(figsize=(10, 6))
+
+# Histograms
+plt.hist(se_salaries, bins=10, density=True, alpha=0.5, color='blue', label='Software Engineer')
+plt.hist(ds_salaries, bins=10, density=True, alpha=0.5, color='green', label='Data Scientist')
+
+# Overlay Gaussian for SE
+mu_se, std_se = se_salaries.mean(), se_salaries.std()
+x = np.linspace(se_salaries.min(), se_salaries.max(), 100)
+p = stats.norm.pdf(x, mu_se, std_se)
+plt.plot(x, p, 'b--', linewidth=2, label='SE Normal Fit')
+
+plt.title('Distribution of Minimum Salaries')
+plt.legend()
+plt.show()
+\end{lstlisting}
+
+\end{document}
